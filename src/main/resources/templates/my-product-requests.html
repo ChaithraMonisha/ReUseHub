@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Product Requests | ReUseHub</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f6f8f3;
+            font-family: Arial, sans-serif;
+            color: #263b2d;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #28583d;
+        }
+
+        .subtitle {
+            color: #718075;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #28583d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .request-card {
+            background: white;
+            padding: 24px;
+            margin: 20px 0;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        .request-card h3 {
+            color: #28583d;
+            margin-top: 0;
+        }
+
+        .request-type {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e8f1e9;
+            color: #28583d;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #fff2d8;
+            color: #94651d;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .accepted {
+            background: #dff3e4;
+            color: #287747;
+        }
+
+        .rejected {
+            background: #f8e1e1;
+            color: #a33131;
+        }
+
+        .message-box {
+            background: #f6f8f3;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .contact-box {
+            background: #e8f5eb;
+            border-left: 4px solid #28583d;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 18px;
+        }
+
+        .contact-box h4 {
+            color: #28583d;
+            margin-top: 0;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background: #28583d;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .empty {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        .empty h2 {
+            color: #28583d;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px auto;
+                padding: 15px;
+            }
+
+            .request-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a th:href="@{/dashboard}" class="back-dashboard-btn">
+        Back to Dashboard
+    </a>
+
+    <h1>My Product Requests</h1>
+
+    <p class="subtitle">
+        Track your purchase, donation and exchange requests.
+    </p>
+
+    <div th:if="${#lists.isEmpty(requests)}" class="empty">
+
+        <h2>No Requests Yet</h2>
+
+        <p>
+            Your product requests will appear here after you contact a seller.
+        </p>
+
+        <a th:href="@{/dashboard}" class="view-btn">
+            Explore Products
+        </a>
+
+    </div>
+
+    <div th:each="request : ${requests}" class="request-card">
+
+        <h3 th:text="${request.product.productName}">
+            Product Name
+        </h3>
+
+        <p>
+            <span class="request-type"
+                  th:text="${request.requestType}">
+                PURCHASE
+            </span>
+        </p>
+
+        <p>
+            <strong>Seller:</strong>
+            <span th:text="${request.product.seller.fullName}">
+                Seller Name
+            </span>
+        </p>
+
+        <div class="message-box">
+            <strong>Your Message:</strong>
+            <p th:text="${request.message != null and !request.message.isEmpty()
+                ? request.message : 'No message provided'}">
+                Your message
+            </p>
+        </div>
+
+        <p>
+            <strong>Request Date:</strong>
+            <span th:text="${#temporals.format(request.createdAt, 'dd-MM-yyyy HH:mm')}">
+                Request Date
+            </span>
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+
+            <span class="status"
+                  th:classappend="${request.requestStatus == 'ACCEPTED'} ? ' accepted' :
+                  (${request.requestStatus == 'REJECTED'} ? ' rejected' : '')"
+                  th:text="${request.requestStatus}">
+                PENDING
+            </span>
+        </p>
+
+        <a th:href="@{/products/{id}(id=${request.product.id})}"
+           class="view-btn">
+            View Product
+        </a>
+
+        <div th:if="${request.requestStatus == 'ACCEPTED'}"
+             class="contact-box">
+
+            <h4>Seller Contact Details</h4>
+
+            <p>
+                <strong>Name:</strong>
+                <span th:text="${request.product.seller.fullName}">
+                    Seller Name
+                </span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <a th:href="|mailto:${request.product.seller.email}|"
+                   th:text="${request.product.seller.email}">
+                    seller@email.com
+                </a>
+            </p>
+
+            <p>
+                You can contact the seller directly to arrange the
+                product handover.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

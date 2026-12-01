@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ReUseHub | Discover, Reuse & Reconnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #244b37;
+            --green-dark: #193a2a;
+            --green-light: #eaf1e9;
+            --gold: #bd8b46;
+            --gold-light: #f5ead8;
+            --cream: #faf9f5;
+            --white: #ffffff;
+            --text: #293b30;
+            --muted: #78847a;
+            --border: #e8ebe4;
+            --shadow: 0 12px 35px rgba(32, 57, 40, .07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            min-height: 78px;
+            padding: 14px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            background: rgba(255,255,255,.97);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1.2px;
+            color: var(--green);
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 21px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links > a:not(.nav-btn) {
+            color: #58675d;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .nav-links > a:hover {
+            color: var(--gold);
+        }
+
+        .nav-btn {
+            background: var(--green);
+            color: white !important;
+            padding: 11px 17px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            color: #a34a42 !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 470px;
+            padding: 85px 9%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            background:
+                    radial-gradient(circle at 85% 20%, rgba(214,183,127,.18), transparent 27%),
+                    linear-gradient(120deg, #193c2b, #315f43 75%, #416d4e);
+            color: white;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 50%;
+            right: 7%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .hero-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #f0d6a9;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-tag::before {
+            content: "";
+            width: 25px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(39px, 5.5vw, 64px);
+            line-height: 1.13;
+            letter-spacing: -.8px;
+            margin: 22px 0;
+        }
+
+        .hero h1 span {
+            color: #e7c78e;
+        }
+
+        .hero p {
+            color: #dce8dd;
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 560px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .hero-primary,
+        .hero-secondary {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px 23px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .hero-primary {
+            background: #e9c992;
+            color: #24432f;
+        }
+
+        .hero-primary:hover {
+            background: #f5dfb8;
+            transform: translateY(-3px);
+        }
+
+        .hero-secondary {
+            border: 1px solid rgba(255,255,255,.55);
+            color: white;
+        }
+
+        .hero-secondary:hover {
+            background: rgba(255,255,255,.12);
+        }
+
+        .hero-decoration {
+            position: relative;
+            z-index: 2;
+            width: 245px;
+            height: 245px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.16);
+            font-size: 115px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.12);
+        }
+
+        /* TRUST STRIP */
+
+        .trust-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 22px 8%;
+        }
+
+        .trust-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 11px;
+            padding: 7px;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .trust-item span {
+            font-size: 21px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            padding: 75px 7%;
+        }
+
+        .section-heading {
+            margin-bottom: 32px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(27px, 3.5vw, 37px);
+            color: var(--green);
+            letter-spacing: -.4px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin-top: 9px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* CATEGORIES */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 15px;
+        }
+
+        .category-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 23px 12px;
+            border-radius: 11px;
+            text-align: center;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .category-card:hover,
+        .category-card.active {
+            border-color: #8da995;
+            background: var(--green-light);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .category-icon {
+            width: 53px;
+            height: 53px;
+            margin: 0 auto 13px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #f2f4ee;
+            font-size: 25px;
+        }
+
+        .category-card h3 {
+            font-size: 12px;
+            color: #354d3d;
+            font-weight: 700;
+        }
+
+        /* PRODUCTS */
+
+        .products-section {
+            background: #f2f4ee;
+        }
+
+        .product-heading-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .product-count {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .filter-bar {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .filter-bar input,
+        .filter-bar select {
+            width: 100%;
+            min-width: 0;
+            padding: 14px 15px;
+            border: 1px solid #dfe5dc;
+            border-radius: 8px;
+            background: white;
+            color: #425448;
+            font-size: 12px;
+            outline: none;
+            transition: .2s;
+        }
+
+        .filter-bar input:focus,
+        .filter-bar select:focus {
+            border-color: #72927a;
+            box-shadow: 0 0 0 3px rgba(69,111,77,.08);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            min-width: 0;
+            background: white;
+            border: 1px solid #e7ebe4;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: .25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(36,75,55,.10);
+            border-color: #d5dfd3;
+        }
+
+        .product-image-container {
+            height: 205px;
+            background: #edf1e9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .image-placeholder {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 62px;
+            color: #9ba99b;
+        }
+
+        .listing-badge {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            background: rgba(36,75,55,.94);
+            color: white;
+            padding: 7px 11px;
+            border-radius: 5px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .6px;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-category {
+            color: #a77a3d;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .product-info h3 {
+            color: var(--text);
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin: 9px 0;
+            line-height: 1.35;
+        }
+
+        .product-description {
+            color: #7c877e;
+            font-size: 11px;
+            line-height: 1.7;
+            min-height: 38px;
+            margin-bottom: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .product-condition {
+            font-size: 11px;
+            color: #758078;
+            margin-bottom: 12px;
+        }
+
+        .product-condition strong {
+            color: #405b46;
+        }
+
+        .product-price {
+            color: var(--green);
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 11px;
+        }
+
+        .product-location {
+            color: #89948b;
+            font-size: 10px;
+            margin-bottom: 16px;
+        }
+
+        .details-btn {
+            display: block;
+            width: 100%;
+            background: var(--green);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .details-btn:hover {
+            background: var(--green-dark);
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 55px 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--muted);
+            grid-column: 1 / -1;
+        }
+
+        .empty-message h3 {
+            color: var(--green);
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .empty-message p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* HOW IT WORKS */
+
+        .how-section {
+            background: white;
+        }
+
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .how-card {
+            background: #fafbf8;
+            border: 1px solid var(--border);
+            padding: 30px 22px;
+            border-radius: 11px;
+            text-align: center;
+            transition: .2s;
+        }
+
+        .how-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .how-icon {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 17px;
+            background: var(--green-light);
+            border-radius: 50%;
+            font-size: 29px;
+        }
+
+        .how-card h3 {
+            color: var(--green);
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .how-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #193a2a;
+            color: white;
+            padding: 45px 7% 25px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .footer-logo span {
+            color: #dfbd82;
+        }
+
+        footer p {
+            color: #d1dfd2;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .footer-line {
+            height: 1px;
+            background: rgba(255,255,255,.13);
+            margin: 25px 0 18px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1050px) {
+            .navbar {
+                padding-left: 4%;
+                padding-right: 4%;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .hero {
+                padding-left: 7%;
+                padding-right: 7%;
+            }
+        }
+
+        @media(max-width: 750px) {
+            .navbar {
+                position: relative;
+                justify-content: center;
+                flex-direction: column;
+                padding: 17px 5%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 13px 17px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 65px 7%;
+            }
+
+            .hero-decoration {
+                display: none;
+            }
+
+            .trust-strip {
+                padding: 15px 4%;
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .trust-item {
+                justify-content: flex-start;
+            }
+
+            .section {
+                padding: 52px 5%;
+            }
+
+            .filter-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .product-heading-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width: 430px) {
+            .logo {
+                font-size: 25px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links > a:not(.nav-btn),
+            .logout-btn {
+                font-size: 11px !important;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-primary,
+            .hero-secondary {
+                width: 100%;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image-container {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <a th:href="@{/dashboard}" class="logo">
+        ReUse<span>Hub</span>
+    </a>
+
+    <nav class="nav-links">
+
+        <a th:href="@{/dashboard}">Home</a>
+
+        <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+           th:href="@{/admin/dashboard}">
+            Admin
+        </a>
+
+        <a href="#categories">Categories</a>
+
+        <a href="#products">Explore</a>
+
+        <a th:href="@{/products/new}" class="nav-btn">
+            + Sell / Donate
+        </a>
+
+        <a th:href="@{/products/my-listings}">My Listings</a>
+
+        <a th:href="@{/account}">My Account</a>
+
+        <a th:href="@{/wishlist}">♡ Wishlist</a>
+
+        <a th:href="@{/product-requests/my-requests}">
+            My Product Requests
+        </a>
+
+        <a th:href="@{/product-requests/received}">
+            Received Product Requests
+        </a>
+
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button type="submit"
+                    class="logout-btn"
+                    style="background:none;border:none;cursor:pointer;font-family:inherit;">
+                Logout
+            </button>
+
+        </form>
+
+    </nav>
+
+</header>
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">A marketplace with a purpose</span>
+
+        <h1>
+            Give Things<br>
+            a <span>Second Life.</span>
+        </h1>
+
+        <p>
+            Discover pre-loved treasures, sell what you no longer need,
+            exchange useful items or donate to someone who needs them.
+            Make every purchase a more thoughtful choice.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#products" class="hero-primary">
+                Explore Marketplace →
+            </a>
+
+            <a th:href="@{/products/new}" class="hero-secondary">
+                Start Listing
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-decoration">♻️</div>
+
+</section>
+
+
+<!-- TRUST STRIP -->
+
+<div class="trust-strip">
+
+    <div class="trust-item">
+        <span>🛍️</span>
+        Buy pre-loved products
+    </div>
+
+    <div class="trust-item">
+        <span>🤝</span>
+        Exchange what you have
+    </div>
+
+    <div class="trust-item">
+        <span>🌱</span>
+        Give useful things a new life
+    </div>
+
+</div>
+
+
+<!-- CATEGORIES -->
+
+<section class="section" id="categories">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">Browse by interest</p>
+
+        <h2>Explore Categories</h2>
+
+        <p>Find something useful from a wide range of product categories.</p>
+
+    </div>
+
+    <div class="category-grid">
+
+        <div class="category-card active"
+             onclick="selectCategory('ALL', this)">
+
+            <div class="category-icon">🛍️</div>
+            <h3>All Products</h3>
+
+        </div>
+
+        <div class="category-card"
+             th:each="category : ${categories}"
+             th:attr="data-category=${category.categoryName}"
+             onclick="selectCategory(this.getAttribute('data-category'), this)">
+
+            <div class="category-icon"
+                 th:text="${category.categoryName == 'Electronics' ? '📱' :
+                           category.categoryName == 'Furniture' ? '🪑' :
+                           category.categoryName == 'Clothing & Fashion' ? '👕' :
+                           category.categoryName == 'Books & Education' ? '📚' :
+                           category.categoryName == 'Home Appliances' ? '🏠' :
+                           category.categoryName == 'Sports & Fitness' ? '⚽' :
+                           category.categoryName == 'Vehicles' ? '🚲' :
+                           category.categoryName == 'Toys & Games' ? '🧸' :
+                           category.categoryName == 'Kitchen & Home' ? '🍽️' : '📦'}">
+                📦
+            </div>
+
+            <h3 th:text="${category.categoryName}">Category</h3>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+
+<section class="section products-section" id="products">
+
+    <div class="product-heading-row">
+
+        <div class="section-heading" style="margin-bottom:0;">
+
+            <p class="eyebrow">Find your next favourite</p>
+
+            <h2>Discover Products</h2>
+
+            <p>Explore items listed by people in your community.</p>
+
+        </div>
+
+        <span class="product-count"
+              th:text="${totalProducts != null ? totalProducts + ' listings' : 'Marketplace'}">
+            Marketplace
+        </span>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+
+    <div class="filter-bar">
+
+        <input type="search"
+               id="searchInput"
+               placeholder="⌕  Search products by name or description..."
+               oninput="filterProducts()">
+
+        <select id="categoryFilter" onchange="syncCategoryCards(); filterProducts();">
+
+            <option value="ALL">All Categories</option>
+
+            <option th:each="category : ${categories}"
+                    th:value="${category.categoryName}"
+                    th:text="${category.categoryName}">
+            </option>
+
+        </select>
+
+        <select id="sortFilter" onchange="sortProducts()">
+
+            <option value="default">Sort Products</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- PRODUCT GRID -->
+
+    <div class="product-grid" id="productGrid">
+
+        <div class="product-card"
+             th:each="product : ${products}"
+             th:attr="
+                data-name=${product.productName},
+                data-description=${product.description},
+                data-category=${product.category.categoryName},
+                data-price=${product.price != null ? product.price : 0}
+             ">
+
+            <div class="product-image-container">
+
+                <img th:if="${product.imageUrl != null and !#strings.isEmpty(product.imageUrl)}"
+                     th:src="${product.imageUrl}"
+                     alt="Product Image"
+                     class="product-image">
+
+                <div th:unless="${product.imageUrl != null and !#strings.isEmpty(product.imageUrl)}"
+                     class="image-placeholder">
+                    📦
+                </div>
+
+                <span class="listing-badge"
+                      th:text="${product.listingType == 'SALE' ? 'FOR SALE' :
+                                product.listingType == 'DONATION' ? 'FREE DONATION' :
+                                'FOR EXCHANGE'}">
+                    FOR SALE
+                </span>
+
+            </div>
+
+            <div class="product-info">
+
+                <span class="product-category"
+                      th:text="${product.category.categoryName}">
+                    Category
+                </span>
+
+                <h3 th:text="${product.productName}">Product Name</h3>
+
+                <p class="product-description"
+                   th:text="${product.description}">
+                    Product description
+                </p>
+
+                <div class="product-condition">
+                    Condition:
+                    <strong th:text="${product.productCondition}">Good</strong>
+                </div>
+
+                <div class="product-price"
+                     th:if="${product.listingType == 'SALE'}">
+                    ₹<span th:text="${product.price}">0</span>
+                </div>
+
+                <div class="product-price"
+                     th:if="${product.listingType == 'DONATION'}">
+                    Free
+                </div>
+
+                <div class="product-price"
+                     th:if="${product.listingType == 'EXCHANGE'}">
+                    Exchange
+                </div>
+
+                <div class="product-location">
+                    📍
+                    <span th:text="${product.location != null and !#strings.isEmpty(product.location) ? product.location : 'Location not specified'}">
+                        Location
+                    </span>
+                </div>
+
+                <a th:href="@{/products/{id}(id=${product.id})}"
+                   class="details-btn">
+                    View Product Details →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- NO PRODUCTS -->
+
+        <div class="empty-message"
+             th:if="${#lists.isEmpty(products)}">
+
+            <h3>No Products Available Yet</h3>
+
+            <p>Be the first to list a product on ReUseHub!</p>
+
+            <br>
+
+            <a th:href="@{/products/new}" class="details-btn">
+                Add Your First Product
+            </a>
+
+        </div>
+
+
+        <!-- NO SEARCH RESULTS -->
+
+        <div class="empty-message"
+             id="noSearchResults"
+             style="display:none;">
+
+            <h3>No Matching Products Found</h3>
+
+            <p>Try another product name or category.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="section how-section" id="how-it-works">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">Simple steps, meaningful impact</p>
+
+        <h2>How ReUseHub Works</h2>
+
+        <p>Giving useful products a second life has never been easier.</p>
+
+    </div>
+
+    <div class="how-grid">
+
+        <div class="how-card">
+
+            <div class="how-icon">📸</div>
+
+            <h3>List Your Product</h3>
+
+            <p>
+                Share your unused products with images,
+                descriptions and the details buyers need.
+            </p>
+
+        </div>
+
+        <div class="how-card">
+
+            <div class="how-icon">🔍</div>
+
+            <h3>Discover Something Useful</h3>
+
+            <p>
+                Browse categories, search listings and
+                find products that match your needs.
+            </p>
+
+        </div>
+
+        <div class="how-card">
+
+            <div class="how-icon">🤝</div>
+
+            <h3>Connect & Reuse</h3>
+
+            <p>
+                Connect with other users, arrange exchanges
+                and give pre-loved products a new home.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        ReUse<span>Hub</span> ♻️
+    </div>
+
+    <p>Buy • Sell • Exchange • Donate</p>
+
+    <p>Making reuse simple, meaningful and accessible for everyone.</p>
+
+    <div class="footer-line"></div>
+
+    <p>© 2026 ReUseHub. All Rights Reserved.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // CATEGORY SELECTION
+
+    function selectCategory(category, element) {
+
+        document.getElementById("categoryFilter").value = category;
+
+        syncCategoryCards();
+
+        filterProducts();
+
+        document.getElementById("products").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+
+    // KEEP CATEGORY CARD HIGHLIGHT IN SYNC
+
+    function syncCategoryCards() {
+
+        const selectedCategory =
+            document.getElementById("categoryFilter").value;
+
+        document.querySelectorAll(".category-card").forEach(card => {
+
+            card.classList.remove("active");
+
+            const cardCategory = card.getAttribute("data-category") || "ALL";
+
+            if (cardCategory === selectedCategory) {
+                card.classList.add("active");
+            }
+
+            if (selectedCategory === "ALL" &&
+                !card.hasAttribute("data-category")) {
+                card.classList.add("active");
+            }
+
+        });
+
+    }
+
+
+    // SEARCH AND FILTER PRODUCTS
+
+    function filterProducts() {
+
+        const searchValue =
+            document.getElementById("searchInput").value.toLowerCase().trim();
+
+        const selectedCategory =
+            document.getElementById("categoryFilter").value;
+
+        const cards =
+            document.querySelectorAll(".product-card");
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+
+            const name =
+                (card.getAttribute("data-name") || "").toLowerCase();
+
+            const description =
+                (card.getAttribute("data-description") || "").toLowerCase();
+
+            const category =
+                card.getAttribute("data-category") || "";
+
+            const matchesSearch =
+                name.includes(searchValue) ||
+                description.includes(searchValue);
+
+            const matchesCategory =
+                selectedCategory === "ALL" ||
+                category === selectedCategory;
+
+            if (matchesSearch && matchesCategory) {
+                card.style.display = "";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        const noResults =
+            document.getElementById("noSearchResults");
+
+        if (noResults) {
+            noResults.style.display =
+                cards.length > 0 && visibleCount === 0 ? "block" : "none";
+        }
+
+    }
+
+
+    // SORT PRODUCTS
+
+    function sortProducts() {
+
+        const sortValue =
+            document.getElementById("sortFilter").value;
+
+        const grid =
+            document.getElementById("productGrid");
+
+        const cards =
+            Array.from(grid.querySelectorAll(".product-card"));
+
+        // Remember original order the first time sorting is used.
+        cards.forEach((card, index) => {
+            if (!card.hasAttribute("data-original-order")) {
+                card.setAttribute("data-original-order", index);
+            }
+        });
+
+        if (sortValue === "default") {
+
+            cards.sort((a, b) => {
+                return Number(a.getAttribute("data-original-order")) -
+                    Number(b.getAttribute("data-original-order"));
+            });
+
+        } else {
+
+            cards.sort((a, b) => {
+
+                const priceA =
+                    parseFloat(a.getAttribute("data-price")) || 0;
+
+                const priceB =
+                    parseFloat(b.getAttribute("data-price")) || 0;
+
+                return sortValue === "low"
+                    ? priceA - priceB
+                    : priceB - priceA;
+            });
+        }
+        cards.forEach(card => {
+            grid.appendChild(card);
+        });
+        filterProducts();
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Exchange Requests | ReUseHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            margin: 0;
+            background: #f6f8f3;
+            font-family: Arial, sans-serif;
+            color: #263b2d;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        h1 { color: #28583d; }
+        .request-card {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #00000010;
+        }
+        .request-card h3 { color: #28583d; }
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #fff2d8;
+            color: #94651d;
+            font-weight: bold;
+        }
+        .accepted { background: #dff3e4; color: #287747; }
+        .rejected { background: #f8e1e1; color: #a33131; }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #28583d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .empty {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .explore-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: #28583d;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a th:href="@{/dashboard}" class="back-dashboard-btn">
+        Back to Dashboard
+    </a>
+
+    <h1>My Exchange Requests</h1>
+    <p>Track the exchange requests you have sent to sellers.</p>
+
+    <div th:if="${#lists.isEmpty(requests)}" class="empty">
+        <h2>No exchange requests yet</h2>
+        <p>Your sent exchange requests will appear here.</p>
+        <a th:href="@{/dashboard}" class="explore-btn">Explore Products</a>
+    </div>
+
+    <div th:each="request : ${requests}" class="request-card">
+
+        <h3 th:text="${request.product.productName}">Product Name</h3>
+
+        <p>
+            <strong>Seller:</strong>
+            <span th:text="${request.product.seller.fullName}"></span>
+        </p>
+
+        <p>
+            <strong>Your message:</strong>
+            <span th:text="${request.message}"></span>
+        </p>
+
+        <p>
+            <strong>Request Date:</strong>
+            <span th:text="${#temporals.format(request.createdAt, 'dd-MM-yyyy HH:mm')}"></span>
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status"
+                  th:classappend="${request.status == 'ACCEPTED'} ? ' accepted' : (${request.status == 'REJECTED'} ? ' rejected' : '')"
+                  th:text="${request.status}">
+                PENDING
+            </span>
+        </p>
+
+        <a th:href="@{/products/{id}(id=${request.product.id})}">
+            View Product
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

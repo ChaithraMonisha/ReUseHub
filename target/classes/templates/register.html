@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | ReUseHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="auth-page">
+
+    <section class="auth-side">
+        <a href="/" class="brand">
+            <div class="brand-icon">♻️</div>
+            ReUse<span>Hub</span>
+        </a>
+
+        <h1>Join the movement towards reuse.</h1>
+
+        <p>
+            Create your free account and become part of a community
+            that believes every product deserves another chance.
+        </p>
+
+        <div class="auth-features">
+            <div>✓ Create your own product listings</div>
+            <div>✓ Discover products near you</div>
+            <div>✓ Buy, exchange and donate</div>
+        </div>
+    </section>
+
+    <section class="auth-content">
+        <div class="auth-card">
+
+            <h2>Create account</h2>
+            <p class="auth-subtitle">
+                Join ReUseHub. It only takes a minute.
+            </p>
+
+            <div id="message" class="message hidden"></div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full name</label>
+                    <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone number</label>
+                    <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter your phone number"
+                            required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea
+                            id="address"
+                            placeholder="Enter your address"
+                            required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                            type="password"
+                            id="password"
+                            placeholder="Create a password"
+                            minlength="6"
+                            required>
+                </div>
+
+                <button type="submit" id="registerButton"
+                        class="btn btn-block">
+                    Create My Account →
+                </button>
+
+            </form>
+
+            <div class="auth-bottom">
+                Already have an account?
+                <a th:href="@{/login}">Login here</a>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<script>
+    document.getElementById("registerForm").addEventListener("submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const message = document.getElementById("message");
+            const button = document.getElementById("registerButton");
+
+            const userData = {
+                fullName: document.getElementById("fullName").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                password: document.getElementById("password").value,
+                phone: document.getElementById("phone").value.trim(),
+                address: document.getElementById("address").value.trim()
+            };
+
+            message.className = "message hidden";
+            button.disabled = true;
+            button.textContent = "Creating account...";
+
+            try {
+                const response = await fetch("/api/auth/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const result = await response.text();
+
+                if (!response.ok) {
+                    throw new Error(result || "Registration failed.");
+                }
+
+                message.textContent =
+                    "Account created successfully! Redirecting to login...";
+
+                message.className = "message success-message";
+
+                document.getElementById("registerForm").reset();
+
+                setTimeout(function() {
+                    window.location.href = "/login";
+                }, 1500);
+
+            } catch (error) {
+                message.textContent =
+                    error.message || "Something went wrong. Please try again.";
+
+                message.className = "message error-message";
+
+            } finally {
+                button.disabled = false;
+                button.textContent = "Create My Account →";
+            }
+        }
+    );
+</script>
+
+</body>
+</html>

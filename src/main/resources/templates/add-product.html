@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | ReUseHub</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .add-product-page {
+            min-height: 100vh;
+            padding: 45px 20px;
+            background: #f7f8f2;
+        }
+
+        .product-form-container {
+            max-width: 760px;
+            margin: auto;
+            padding: 38px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-heading h1 {
+            color: #245b45;
+            margin-bottom: 8px;
+        }
+
+        .form-heading p {
+            color: #777;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #344b3f;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce4dc;
+            border-radius: 9px;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #367c59;
+            box-shadow: 0 0 0 3px rgba(54,124,89,0.1);
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .submit-product-btn {
+            width: 100%;
+            padding: 15px;
+            background: #286348;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-product-btn:hover {
+            background: #1c4d36;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .success-message {
+            background: #e5f5e9;
+            color: #21643a;
+        }
+
+        .error-message {
+            background: #fde9e7;
+            color: #a12c25;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #286348;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media(max-width: 600px) {
+            .product-form-container {
+                padding: 22px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="add-product-page">
+
+    <div class="product-form-container">
+
+        <a th:href="@{/dashboard}" class="back-dashboard-btn">
+            Back to Dashboard
+        </a>
+        <div class="form-heading">
+            <h1>List Your Product</h1>
+            <p>Give your unused items a new home with ReUseHub.</p>
+        </div>
+
+        <div th:if="${successMessage}"
+             class="message success-message"
+             th:text="${successMessage}">
+        </div>
+
+        <div th:if="${errorMessage}"
+             class="message error-message"
+             th:text="${errorMessage}">
+        </div>
+
+        <form th:action="@{/products/save}"
+              th:object="${product}"
+              method="post">
+
+            <div class="form-group">
+                <label>Product Name *</label>
+                <input type="text"
+                       th:field="*{productName}"
+                       placeholder="Example: Wooden Study Table"
+                       maxlength="150"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Product Description</label>
+                <textarea th:field="*{description}"
+                          placeholder="Describe your product, its features and usage..."
+                          maxlength="2000"></textarea>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select name="categoryId" required>
+                        <option value="">Select Category</option>
+                        <option th:each="category : ${categories}"
+                                th:value="${category.id}"
+                                th:text="${category.categoryName}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Condition *</label>
+                    <select th:field="*{productCondition}" required>
+                        <option value="">Select Condition</option>
+                        <option value="NEW">New</option>
+                        <option value="LIKE_NEW">Like New</option>
+                        <option value="GOOD">Good</option>
+                        <option value="FAIR">Fair</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Listing Type *</label>
+                <select th:field="*{listingType}"
+                        id="listingType"
+                        required
+                        onchange="togglePrice()">
+                    <option value="">Choose Listing Type</option>
+                    <option value="SALE">For Sale</option>
+                    <option value="EXCHANGE">For Exchange</option>
+                    <option value="DONATION">Free Donation</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="priceGroup">
+                <label>Expected Price (₹) *</label>
+                <input type="number"
+                       th:field="*{price}"
+                       id="price"
+                       placeholder="Enter price"
+                       min="1"
+                       step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label>Location *</label>
+                <input type="text"
+                       th:field="*{location}"
+                       placeholder="Example: Tumkur, Karnataka"
+                       maxlength="150"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Product Image URL</label>
+                <input type="url"
+                       th:field="*{imageUrl}"
+                       placeholder="Paste an image URL"
+                       maxlength="500">
+            </div>
+
+            <button type="submit" class="submit-product-btn">
+                Publish Product
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    function togglePrice() {
+        const listingType = document.getElementById("listingType").value;
+        const priceGroup = document.getElementById("priceGroup");
+        const priceInput = document.getElementById("price");
+
+        if (listingType === "SALE") {
+            priceGroup.style.display = "block";
+            priceInput.required = true;
+        } else {
+            priceGroup.style.display = "none";
+            priceInput.required = false;
+            priceInput.value = "";
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", togglePrice);
+</script>
+
+</body>
+</html>
